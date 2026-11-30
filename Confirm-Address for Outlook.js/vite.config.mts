@@ -24,18 +24,18 @@ export default defineConfig(async ({ command, mode }) => {
         ],
       }),
     ],
+    input: {
+      settings: resolve("src/settings/settings.html"),
+      capopup: resolve("src/capopup/capopup.html"),
+      bgevent: resolve("src/bgevent/bgevent.html"),
+      bgevent_olc: resolve("src/bgevent/bgevent_olc.html"),
+    },
     build: {
       outDir: "dist",
       emptyOutDir: true,
       sourcemap: true,
       modulePreload: false,
       rolldownOptions: {
-        input: {
-          settings: resolve("src/settings/settings.html"),
-          capopup: resolve("src/capopup/capopup.html"),
-          bgevent: resolve("src/bgevent/bgevent.html"),
-          bgevent_olc: resolve("src/bgevent/bgevent_olc.html"),
-        },
         output: {
           entryFileNames: prod ? "[name].min.js" : "[name].js",
           chunkFileNames: prod ? "[name].min.chunk.js" : "[name].chunk.js",
