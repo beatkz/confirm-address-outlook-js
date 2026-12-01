@@ -1,6 +1,5 @@
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
-import flattenOutput from "vite-plugin-flatten-output";
 import devCerts from "office-addin-dev-certs";
 
 const devUrl = "https://localhost:3000/confirm-address-outlook-js/";
@@ -15,27 +14,18 @@ export default defineConfig(async ({ command, mode }) => {
     define: {
       "process.env.BASE_URL": JSON.stringify(prod ? prodUrl : devUrl),
     },
-    plugins: [
-      flattenOutput({
-        removeDirs: [
-          'src/bgevent', 
-          'src/capopup', 
-          'src/settings',
-        ],
-      }),
-    ],
-    input: {
-      settings: resolve("src/settings/settings.html"),
-      capopup: resolve("src/capopup/capopup.html"),
-      bgevent: resolve("src/bgevent/bgevent.html"),
-      bgevent_olc: resolve("src/bgevent/bgevent_olc.html"),
-    },
     build: {
       outDir: "dist",
       emptyOutDir: true,
       sourcemap: true,
       modulePreload: false,
       rolldownOptions: {
+        input: {
+          settings: resolve("settings.html"),
+          capopup: resolve("capopup.html"),
+          bgevent: resolve("bgevent.html"),
+          bgevent_olc: resolve("bgevent_olc.html"),
+        },
         output: {
           entryFileNames: prod ? "[name].min.js" : "[name].js",
           chunkFileNames: prod ? "[name].min.chunk.js" : "[name].chunk.js",
