@@ -39,7 +39,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://addin-staging.local/confirm-address-outlook-js/src/settings/settings.html"/>
+        <SourceLocation DefaultValue="https://addin-staging.local/confirm-address-outlook-js/settings.html"/>
         <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
